@@ -23,6 +23,9 @@ public class OrderService {
 
     @Autowired
     private InventaryClient inventaryClient;
+    //Here Spring creates the Feign proxy for InventaryClient and puts it in the container.
+    // When it builds your class, it sees @Autowired on that field and fills it with the proxy.
+    // After that, inventaryClient.someMethod() calls the proxy, which sends the HTTP request.
 
     public String placeOrder(Long id)
     {
