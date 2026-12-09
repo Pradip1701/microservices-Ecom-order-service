@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-@FeignClient(name = "inventary-service", url = "http://localhost:8080"
+@FeignClient(name = "inventory-service"
            ,configuration=InventaryFeignClientConfig.class)
 public interface InventaryClient {
 

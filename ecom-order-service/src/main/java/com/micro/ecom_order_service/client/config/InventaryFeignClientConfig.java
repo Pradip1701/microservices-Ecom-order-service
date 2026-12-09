@@ -66,7 +66,9 @@ public class InventaryFeignClientConfig {
         public RequestInterceptor authInterceptor() {
             return requestTemplate ->{
                 requestTemplate.header(
-                "demo for header", UUID.randomUUID().toString());
+                "demo-for-header", UUID.randomUUID().toString());
+                //The header name contains spaces. That is not a valid HTTP header field name.
+                //due to spaces we face 400 Bad Request.
             };
         }
 
