@@ -22,6 +22,9 @@ public class OrderService {
     private RestClient restClient;
 
     @Autowired
+    private InventaryService inventaryService;
+
+    @Autowired
     private InventaryClient inventaryClient;
     //Here Spring creates the Feign proxy for InventaryClient and puts it in the container.
     // When it builds your class, it sees @Autowired on that field and fills it with the proxy.
@@ -79,13 +82,23 @@ public class OrderService {
 
         //below code for feighclient
 
-        Inventary inventary= inventaryClient.getInventary(id);
+       // Inventary inventary= inventaryClient.getInventary(id);
 
-        updateInventary(inventary);
+        //updateInventary(inventary);
 
-        return inventary.getQuantity()>0? "order placed succesfully"
+//        return inventary.getQuantity()>0? "order placed succesfully"
+//                : "product out of stock";
+
+        //FOR better readability we create separate service as inventaryservice in this appli
+        //in that write one method as getInventary and in it we call above code
+        //and here call that method
+
+        //use below code just for resilence and fault tolerance
+
+        Inventary inventary1=inventaryService.getInventary(id);
+        updateInventary(inventary1);
+        return inventary1.getQuantity()>0? "order placed succesfully"
                 : "product out of stock";
-
 
     }
 

@@ -19,6 +19,6 @@ public class OrderController {
     @PostMapping("/{productid}")
     public String placeOrder(@PathVariable Long productid)
     {
-       return orderService.placeOrder(productid);
+        return orderService.placeOrder(productid);
     }
 }
